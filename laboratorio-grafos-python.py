@@ -50,8 +50,8 @@ class Grafo:
         origen1, destino1 = self.aristas[arista1]
         origen2, destino2 = self.aristas[arista2]
 
-        mismos_extremos = origen1 == origen2 and destino1 == destino2
-        extremos_invertidos = origen1 == destino2 and destino1 == origen2
+        mismos_extremos = (origen1 == origen2 and destino1 == destino2)
+        extremos_invertidos = (origen1 == destino2 and destino1 == origen2)
 
         return mismos_extremos or extremos_invertidos
 
@@ -104,16 +104,14 @@ class Grafo:
         print("\n--- GRADOS DE LOS VERTICES ---")
         for vertice in self.vertices:
             print(vertice, ":", self.grado(vertice))
-        print("Grado total:", self.grado_total())
+        print("Grado total :", self.grado_total())
 
     def es_simple(self):
         for nombre in self.aristas:
             if self.es_bucle(nombre):
                 return False
-
         if len(self.obtener_aristas_paralelas()) > 0:
             return False
-
         return True
 
     def matriz_adyacencia(self):
@@ -140,22 +138,21 @@ class Grafo:
         matriz = self.matriz_adyacencia()
         print("\n--- MATRIZ DE ADYACENCIA ---")
         print(" " * 14, end="")
-
         for vertice in self.vertices:
-            print(f"{vertice[:8]:>10} ", end="")
+            print(f"{vertice[:8]: >10} ", end="")
         print()
 
         for i in range(len(self.vertices)):
-            print(f"{self.vertices[i][:12]:>12} ", end=" ")
+            print(f"{self.vertices[i][:12]: >12} ", end=" ")
             for valor in matriz[i]:
-                print(f"{valor:>10}", end="")
+                print(f"{valor: >10}", end="")
             print()
 
     def matriz_incidencia(self):
         cantidad_vertices = len(self.vertices)
         cantidad_aristas = len(self.aristas)
-        matriz = []
 
+        matriz = []
         for i in range(cantidad_vertices):
             fila = [0] * cantidad_aristas
             matriz.append(fila)
@@ -183,15 +180,14 @@ class Grafo:
 
         print("\n--- MATRIZ DE INCIDENCIA ---")
         print(" " * 14, end="")
-
         for nombre in nombres_aristas:
-            print(f"{nombre:>6}", end="")
+            print(f"{nombre: >6}", end="")
         print()
 
         for i in range(len(self.vertices)):
-            print(f"{self.vertices[i][:12]:>12} ", end=" ")
+            print(f"{self.vertices[i][:12]: >12} ", end=" ")
             for valor in matriz[i]:
-                print(f"{valor:>6}", end="")
+                print(f"{valor: >6}", end="")
             print()
 
     def obtener_vecinos(self, vertice):
@@ -226,64 +222,47 @@ class Grafo:
             print(vertice, "->", vecinos)
 
     def resumen(self):
-        print("\n========== RESUMEN DEL GRAFO ==========")
-        print("Cantidad de vertices:", len(self.vertices))
-        print("Cantidad de aristas:", len(self.aristas))
-        print("Grado total:", self.grado_total())
-        print("Es simple:", self.es_simple())
-        print("Vertices aislados:", self.obtener_vertices_aislados())
-        print("Aristas paralelas:", self.obtener_aristas_paralelas())
+        print("\n ========== RESUMEN DEL GRAFO ========== ")
+        print("Cantidad de vertices :", len(self.vertices))
+        print("Cantidad de aristas :", len(self.aristas))
+        print("Grado total :", self.grado_total())
+        print("Es simple :", self.es_simple())
+        print("Vertices aislados :", self.obtener_vertices_aislados())
+        print("Aristas paralelas :", self.obtener_aristas_paralelas())
 
         bucles = []
         for nombre in self.aristas:
             if self.es_bucle(nombre):
                 bucles.append(nombre)
+        print("Bucles :", bucles)
 
-        print("Bucles:", bucles)
 
 
 if __name__ == "__main__":
-    print("=== BLOQUE 1: GRAFO INICIAL Y VERTICE AISLADO ===")
-    g_inicial = Grafo()
-    g_inicial.agregar_vertice("Bodega")
-    g_inicial.agregar_vertice("Norte")
-    g_inicial.agregar_vertice("Centro")
-    g_inicial.agregar_vertice("Sur")
-    g_inicial.agregar_vertice("Aeropuerto")
+    grafo = Grafo()
 
-    g_inicial.agregar_arista("e1", "Bodega", "Norte")
-    g_inicial.agregar_arista("e2", "Bodega", "Centro")
-    g_inicial.agregar_arista("e3", "Norte", "Centro")
-    g_inicial.agregar_arista("e4", "Centro", "Sur")
+    # Vértices iniciales
+    grafo.agregar_vertice("Bodega")
+    grafo.agregar_vertice("Norte")
+    grafo.agregar_vertice("Centro")
+    grafo.agregar_vertice("Sur")
+    grafo.agregar_vertice("Aeropuerto")
 
-    g_inicial.mostrar_grafo()
-    g_inicial.mostrar_grados()
-    g_inicial.mostrar_matriz_adyacencia()
-    g_inicial.mostrar_matriz_incidencia()
-    g_inicial.resumen()
+    # Aristas iniciales
+    grafo.agregar_arista("e1", "Bodega", "Norte")
+    grafo.agregar_arista("e2", "Bodega", "Centro")
+    grafo.agregar_arista("e3", "Norte", "Centro")
+    grafo.agregar_arista("e4", "Centro", "Sur")
 
-    print("\n" + "="*50 + "\n")
+    # Modificaciones obligatorias de la guía (Sección 27)
+    grafo.agregar_arista("e5", "Sur", "Aeropuerto")     # Modificación 1: Conectar aislado
+    grafo.agregar_arista("e6", "Norte", "Bodega")       # Modificación 2: Arista paralela
+    grafo.agregar_arista("e7", "Centro", "Centro")      # Modificación 3: Bucle
 
-    print("=== BLOQUE 2: MODIFICACIONES (CONECTAR, PARALELA Y BUCLE) ===")
-    g_mod = Grafo()
-    g_mod.agregar_vertice("Bodega")
-    g_mod.agregar_vertice("Norte")
-    g_mod.agregar_vertice("Centro")
-    g_mod.agregar_vertice("Sur")
-    g_mod.agregar_vertice("Aeropuerto")
-
-    g_mod.agregar_arista("e1", "Bodega", "Norte")
-    g_mod.agregar_arista("e2", "Bodega", "Centro")
-    g_mod.agregar_arista("e3", "Norte", "Centro")
-    g_mod.agregar_arista("e4", "Centro", "Sur")
-    
-    # Modificaciones
-    g_mod.agregar_arista("e5", "Sur", "Aeropuerto")
-    g_mod.agregar_arista("e6", "Norte", "Bodega")
-    g_mod.agregar_arista("e7", "Centro", "Centro")
-
-    g_mod.mostrar_grafo()
-    g_mod.mostrar_grados()
-    g_mod.mostrar_matriz_adyacencia()
-    g_mod.mostrar_matriz_incidencia()
-    g_mod.resumen()
+    # Muestras completas
+    grafo.mostrar_grafo()
+    grafo.mostrar_grados()
+    grafo.mostrar_lista_adyacencia()
+    grafo.mostrar_matriz_adyacencia()
+    grafo.mostrar_matriz_incidencia()
+    grafo.resumen()
